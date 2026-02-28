@@ -142,8 +142,6 @@ CPU-bound operations inside Service must use offload utility.
 
 ## Example Code Sections
 
-Insert your real code examples below each section as needed.
-
 ### Controller Example
 ```cpp
 
