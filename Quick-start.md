@@ -16,7 +16,7 @@ This guide will get AdequateAPI running locally using Docker.
 ## 2. Clone the Repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Emilianissimo/adequate-api-cpp.git
 cd AdequateAPI
 ```
 
@@ -27,12 +27,7 @@ cd AdequateAPI
 Create a `.env` file (or use the provided template):
 
 ```
-POSTGRES_HOST=db
-POSTGRES_PORT=5432
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=postgres
-POSTGRES_DB=adequate_api
-APP_PORT=8080
+make set-env
 ```
 
 Adjust values as needed.
@@ -42,7 +37,8 @@ Adjust values as needed.
 ## 4. Start the Stack
 
 ```bash
-docker compose up --build
+make build
+make start
 ```
 
 This will start:
@@ -50,8 +46,7 @@ This will start:
 - Application container
 - PostgreSQL
 - Nginx (if configured)
-
-Redis is not included yet (planned feature).
+- Redis (there is no connectors yet)
 
 ---
 
@@ -76,11 +71,13 @@ Expected response:
 Example HealthController:
 
 ```cpp
-net::awaitable<Response> HealthController::get()
-{
-    co_return Response::json({
-        {"status", "ok"}
-    });
+net::awaitable<Outcome> HealthController::index(const Request& request) {
+    JsonResult result{
+        json{{"status","alive"}},
+        http::status::ok,
+        request.keep_alive()
+    };
+    co_return result;
 }
 ```
 
@@ -114,9 +111,9 @@ auto result = co_await async_offload(
 ## 8. Stop the Stack
 
 ```bash
-docker compose down
+make down
 ```
 
 ---
 
-Next: Project Layout →
+Next: Services/Repositories →
