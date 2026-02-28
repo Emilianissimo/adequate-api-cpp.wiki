@@ -18,10 +18,20 @@ AdequateAPI/
 │   ├── controllers/
 │   ├── services/
 │   ├── repositories/
-│   ├── routing/
+│   ├── routes/
+│   ├── di/
+│   ├── filters/
+│   ├── entities/
+│   ├── serializers/
+│   ├── helpers/
+│   ├── middlewares/
 │   └── main.cpp
 │
-├── include/
+├── test_media/ # duplicates into nginx to store static data
+│
+├── media/ # duplicates into nginx to store static data
+│
+├── public/ # duplicates into nginx to store static data
 │
 ├── tests/
 │
@@ -29,6 +39,7 @@ AdequateAPI/
 │
 ├── CMakeLists.txt
 └── docker-compose.yaml
+└── docker-compose.e2e.yaml
 ```
 
 ---
